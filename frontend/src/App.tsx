@@ -134,9 +134,9 @@ export default function App() {
           buffer = parts.pop() || "";
 
           for (const part of parts) {
-            const trimmed = part.trim();
-            if (!trimmed.startsWith("data:")) continue;
-            const dataStr = trimmed.replace(/^data:\s*/, "");
+            const raw = part.trimStart();
+            if (!raw.startsWith("data:")) continue;
+            const dataStr = raw.replace(/^data: ?/, "").replace(/[\r\n]+$/, "");
             if (dataStr === "[DONE]") break;
 
             if (dataStr.startsWith("[CITATIONS]")) {
